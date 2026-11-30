@@ -12,7 +12,7 @@ tags:
   - 'QQ音乐'
 ---
 
-> 更新于 2026/11/1，快速领取: [网易云][ncm] | [QQ 音乐][qqm]
+> 更新于 2026/12/1，快速领取: [网易云][ncm] | [QQ 音乐][qqm]
 
 网易云音乐和 QQ 音乐都支持会员分享，在到达一定等级后，每个月都能分享几张体验卡给别人。我两个平台的会员体验卡都没地方用，已经浪费好几年了。与其让它过期失效，不如直接挂出来让有需要的朋友自取。
 
@@ -44,6 +44,7 @@ QQ 音乐固定每月 10 张，每张 3 天，先到先得，领完为止。
 
 ## 更新记录
 
+- 2026-12-01：十二月已更新。
 - 2026-11-01：十一月已更新。
 - 2026-10-01：十月已更新。
 - 2026-09-01：九月已更新。
@@ -54,5 +55,5 @@ QQ 音乐固定每月 10 张，每张 3 天，先到先得，领完为止。
 - 2026-04-02：四月已更新。
 - 2026-03-18：发布文章，三月已更新。
 
-[ncm]: https://y.music.163.com/g/vip-invite-cashier/radsjl632?app_version=9.6.15&userid=5127559361&token=471F1FFBBD24A93E172595A1CA8E1209288615AF542548528208D4C158755582&dlt=0846&qq_aio_chat_type=3
-[qqm]: https://y.qq.com/m/basic/client/experience_card/index.html?cardid=dbj92c63deasukf4ll5g&hosteuin=oK6PoK-F7eSkNn%2A%2A&hostName=Viki&ADTAG=yy_gnyy_hytyk&qq_aio_chat_type=3&from=share
+[ncm]: https://y.music.163.com/g/vip-invite-cashier/radsjl897?app_version=9.6.32&userid=5127559361&token=ED49143360A7D2C1A20774699093A66AD8E00BE2D4D9DDDA49990206CACF4D83&dlt=0846&qq_aio_chat_type=3
+[qqm]: https://y.qq.com/m/basic/client/experience_card/index.html?cardid=dc70i5gg30ij1vtankfg&hosteuin=oK6PoK-F7eSkNn%2A%2A&hostName=Viki&ADTAG=yy_gnyy_hytyk&qq_aio_chat_type=3&from=share
