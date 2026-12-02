@@ -1,5 +1,10 @@
 [
   {
+    "id": "266",
+    "date": "2026-12-02T08:59:43+08:00",
+    "content": "Node.js 26.14.0 引入了 `fs.mkstemp(){:ts}` 用于创建临时文件，方便快速写入。这与很早就支持的 `fs.mkdtemp(){:ts}`（创建临时目录）类似。\n\n```ts\nimport fs from 'node:fs/promises'\n\n// 前缀自带目录，随机字符会直接拼在后面，例如 /tmp/demo-a1b2c3\nconst { path: filePath, handle } = await fs.mkstemp('/tmp/demo-')\n\nawait handle.writeFile('Hello, temporary world!')\nawait handle.close()\n\nconsole.log('文件路径:', filePath)\nconsole.log('文件内容:', await fs.readFile(filePath, 'utf8'))\n\n// 用完删除\nawait fs.unlink(filePath)\n```"
+  },
+  {
     "id": "265",
     "date": "2026-11-30T12:45:42+08:00",
     "content": "UU 远程的免费版权益更新了，新权益支持任意分辨率、不锁 1080P，被控端支持关闭显示器，这下日常使用真够用了。紧急撤回了一个卸载 UU 远程的命令（"
