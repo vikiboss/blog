@@ -1,5 +1,10 @@
 [
   {
+    "id": "267",
+    "date": "2026-12-03T17:31:59+08:00",
+    "content": "今日踩坑小记：\n\n- CentOS 7 系列 `glibc 2.17`，Chrome `126+` 要求 `glibc >= 2.25`。`glibc 2.17` 最低支持到 `125.0.6422.78`，通过 `.puppeteerrc.cjs` 文件配置 `chrome: { version: '125.0.6422.78' }` 可以指定到最后一个支持的版本。\n- Chrome 从 `117.0.5847.0` 开始，页眉/页脚模板中的 1 CSS px = 0.75pt（96dpi），旧版本 1 CSS px = 1pt（72dpi）。两者比例正好 4/3，导致进行 pdf 打印操作设置 scale 时，页头页尾会意外放大。"
+  },
+  {
     "id": "266",
     "date": "2026-12-02T08:59:43+08:00",
     "content": "Node.js 26.14.0 引入了 `fs.mkstemp(){:ts}` 用于创建临时文件，方便快速写入。这与很早就支持的 `fs.mkdtemp(){:ts}`（创建临时目录）类似。\n\n```ts\nimport fs from 'node:fs/promises'\n\n// 前缀自带目录，随机字符会直接拼在后面，例如 /tmp/demo-a1b2c3\nconst { path: filePath, handle } = await fs.mkstemp('/tmp/demo-')\n\nawait handle.writeFile('Hello, temporary world!')\nawait handle.close()\n\nconsole.log('文件路径:', filePath)\nconsole.log('文件内容:', await fs.readFile(filePath, 'utf8'))\n\n// 用完删除\nawait fs.unlink(filePath)\n```"
