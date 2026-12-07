@@ -1,7 +1,8 @@
-import Image from 'next/image'
+import { ClientCounterUp } from '@/components/client-counter-up'
 import { siteConfig } from '@/lib/config'
 import { formatDate } from '@/lib/dayjs'
-import { ClientCounterUp } from '@/components/client-counter-up'
+import { proxyDoubanImg } from '@/lib/img-proxy'
+import Image from 'next/image'
 
 import type { DoubanProfile as DoubanProfileType, DoubanResponse } from '@/lib/douban'
 
@@ -55,7 +56,8 @@ export function DoubanProfile({ id, profile, books, movies }: DoubanProfileProps
         <div className="flex items-center gap-3 p-4">
           {profile.avatar ? (
             <Image
-              src={profile.avatar}
+              src={proxyDoubanImg(profile.avatar)}
+              referrerPolicy="no-referrer"
               alt={profile.name}
               width={80}
               height={80}
@@ -98,7 +100,9 @@ export function DoubanProfile({ id, profile, books, movies }: DoubanProfileProps
                 </span>
               )}
             </div>
-            <span className="text-text-secondary text-xs">加入于 {formatDate(profile.join_date, 'full')}</span>
+            <span className="text-text-secondary text-xs">
+              加入于 {formatDate(profile.join_date, 'full')}
+            </span>
           </div>
         </div>
 

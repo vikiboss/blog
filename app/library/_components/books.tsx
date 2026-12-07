@@ -1,10 +1,11 @@
 'use client'
 
-import Image from 'next/image'
-import { formatDate } from '@/lib/dayjs'
-import { useState } from 'react'
 import { useAutoSize } from '@/hooks/use-auto-size'
 import { ChevronDownIcon } from '@/icons/chevron-down'
+import { formatDate } from '@/lib/dayjs'
+import { proxyDoubanImg } from '@/lib/img-proxy'
+import Image from 'next/image'
+import { useState } from 'react'
 
 import type { DoubanItem, DoubanResponse } from '@/lib/douban'
 
@@ -82,7 +83,8 @@ function BookSection({ id, title, books }: BookSectionProps) {
           >
             {/* 书籍封面 */}
             <Image
-              src={book.cover}
+              src={proxyDoubanImg(book.cover)}
+              referrerPolicy="no-referrer"
               alt={book.title}
               width={240}
               height={320}

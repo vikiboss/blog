@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "generate:llms-txt": "node scripts/generate-llms-txt.mts",
     "dev": "pnpm run generate:llms-txt && bun --bun next dev",
