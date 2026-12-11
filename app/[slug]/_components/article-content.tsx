@@ -2,6 +2,7 @@ import { cn } from 'cn'
 import { parseArticle } from '@/lib/markdown'
 import { ImageZoomProvider } from '@/components/image-zoom-provider'
 import { CodeBlockEnhancer } from '@/components/code-block-enhancer'
+import { ArticleParallaxImages } from '@/components/parallax-image'
 
 interface ArticleContentProps {
   content: string
@@ -29,6 +30,7 @@ export async function ArticleContent({ content, className = '' }: ArticleContent
       <CodeBlockEnhancer>
         <div className={cn('prose', className)} dangerouslySetInnerHTML={{ __html: html }} />
       </CodeBlockEnhancer>
+      <ArticleParallaxImages />
     </ImageZoomProvider>
   )
 }

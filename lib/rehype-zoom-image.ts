@@ -18,6 +18,7 @@ export default function rehypeZoomImage() {
         node.properties = node.properties || {}
 
         node.properties['dataZoomable'] = true
+        node.properties['dataParallax'] = true
         node.properties['referrerPolicy'] = 'no-referrer'
 
         const src = node.properties['src'] || ''

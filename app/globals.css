@@ -3,6 +3,23 @@
 @import './styles/vars.css';
 @import './styles/animation.css';
 
+/* Article cover with depth parallax overlay */
+.parallax-cover-host {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.parallax-cover-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
 /* Root styles */
 :root {
   color-scheme: light dark;

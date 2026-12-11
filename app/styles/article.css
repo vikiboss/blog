@@ -107,7 +107,8 @@
 }
 
 /* Images */
-.prose img:not(.emoji) {
+.prose img:not(.emoji),
+.prose img-auto-parallax {
   border-radius: var(--radius-md);
   margin-top: 1.2em;
   margin-bottom: 1.2em;
@@ -116,6 +117,12 @@
   &:first-child {
     margin-top: 0;
   }
+}
+
+.prose img-auto-parallax {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media (max-width: 640px) {
@@ -589,9 +596,14 @@ figure[data-rehype-pretty-code-figure]:hover .code-copy-btn {
     margin-top: 0;
   }
 
-  img {
+  img,
+  img-auto-parallax {
     margin-top: 0;
     margin-bottom: 0;
+  }
+
+  img-auto-parallax {
+    border-radius: var(--radius-md);
   }
 }
 

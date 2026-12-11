@@ -18,7 +18,7 @@ import { ChatIconIcon } from '@/icons/chat'
 import { ArticleContent } from './_components/article-content'
 import { TableOfContents } from '@/components/table-of-contents'
 import { RecommendedPosts } from './_components/recommended-posts'
-import { ZoomImageForArticle } from '@/components/zoom-image'
+import { ParallaxCover } from '@/components/parallax-cover'
 import { getInteractionCounts } from '@/lib/interactions'
 import { BackToTop } from '@/components/back-to-top'
 
@@ -122,7 +122,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {/* Top Image */}
             {post.topImage && (
               <div className="-mx-4 mt-0 overflow-hidden rounded-none! sm:mx-0 sm:mt-4 sm:rounded-md!">
-                <ZoomImageForArticle
+                <ParallaxCover
                   src={post.topImage}
                   alt={post.title}
                   className="h-auto w-full rounded-none! sm:rounded-md!"
