@@ -1,5 +1,10 @@
 [
   {
+    "id": "269",
+    "date": "2026-12-11T16:56:34+08:00",
+    "content": "之前 [提到](/252) 的 Node.js 试验性 `node:yaml{:.string}` 模块，现在已经正式更名为 `node:formats/yaml{:.string}` 并 [合入](https://github.com/nodejs/node/pull/67157) 了主分支。"
+  },
+  {
     "id": "268",
     "date": "2026-12-11T08:26:35+08:00",
     "content": "我时薪比老黄的年薪还高（",
