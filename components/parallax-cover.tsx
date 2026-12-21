@@ -3,7 +3,7 @@
 import Zoom from 'react-medium-image-zoom'
 import { useEffect, useId, useRef, useState } from 'react'
 
-import { canUseParallax } from '@/lib/parallax'
+import { canUseParallax, isTouchParallaxDevice, syncParallaxTrigger } from '@/lib/parallax'
 
 import 'react-medium-image-zoom/dist/styles.css'
 
@@ -36,6 +36,10 @@ export function ParallaxCover({ src, alt, className, sizes, priority }: Parallax
 
   useEffect(() => {
     let disposed = false
+    let stopTriggerWatch: (() => void) | undefined
+    let gyroApi:
+      | Pick<typeof import('img-auto-parallax'), 'getGyroPermission' | 'requestGyroPermission'>
+      | undefined
     const host = hostRef.current
     if (!host) return
 
@@ -54,6 +58,7 @@ export function ParallaxCover({ src, alt, className, sizes, priority }: Parallax
       element.setAttribute('strength', '0.03')
       // 视差层 pointer-events: none，无法自己接收悬停事件，改由外层容器作为鼠标目标。
       element.setAttribute('trigger-hover-target', `[data-parallax-cover="${coverId}"]`)
+      stopTriggerWatch = syncParallaxTrigger(element)
       element.className = 'parallax-cover-layer'
 
       if (sizes) element.setAttribute('sizes', sizes)
@@ -62,8 +67,22 @@ export function ParallaxCover({ src, alt, className, sizes, priority }: Parallax
       image.after(element)
     })
 
+    // iOS Safari 需要在用户手势中申请动作感应权限，封面点击放大时顺便触发。
+    import('img-auto-parallax').then((module) => {
+      if (!disposed) gyroApi = module
+    })
+
+    const onHostClick = () => {
+      if (isTouchParallaxDevice() && gyroApi?.getGyroPermission() === 'prompt') {
+        void gyroApi.requestGyroPermission()
+      }
+    }
+    host.addEventListener('click', onHostClick)
+
     return () => {
       disposed = true
+      stopTriggerWatch?.()
+      host.removeEventListener('click', onHostClick)
       host.querySelector(TAG)?.remove()
     }
   }, [src, alt, sizes, priority, coverId])

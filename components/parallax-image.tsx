@@ -3,7 +3,7 @@
 import mediumZoom from 'medium-zoom'
 import { useEffect } from 'react'
 
-import { canUseParallax } from '@/lib/parallax'
+import { canUseParallax, syncParallaxTrigger } from '@/lib/parallax'
 
 const TAG = 'img-auto-parallax'
 
@@ -72,6 +72,7 @@ function upgrade(img: HTMLImageElement): (() => void) | null {
   if (img.referrerPolicy) element.setAttribute('referrerpolicy', img.referrerPolicy)
 
   img.replaceWith(element)
+  const stopTriggerWatch = syncParallaxTrigger(element)
 
   // 组件使用 shadow DOM，medium-zoom 无法直接选中内部图片。
   // 这里为升级后的图片单独创建 zoom 实例，并在宿主点击时打开。
@@ -107,6 +108,7 @@ function upgrade(img: HTMLImageElement): (() => void) | null {
     element.removeEventListener('click', onClick)
     zoom?.detach()
     shadowObserver?.disconnect()
+    stopTriggerWatch()
     element.replaceWith(img)
   }
 }
