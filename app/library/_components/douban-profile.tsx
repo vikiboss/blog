@@ -1,10 +1,10 @@
 import { ClientCounterUp } from '@/components/client-counter-up'
 import { siteConfig } from '@/lib/config'
 import { formatDate } from '@/lib/dayjs'
-import { proxyDoubanImg } from '@/lib/img-proxy'
+import { proxyDoubanImg } from '@/lib/integrations/img-proxy'
 import Image from 'next/image'
 
-import type { DoubanProfile as DoubanProfileType, DoubanResponse } from '@/lib/douban'
+import type { DoubanProfile as DoubanProfileType, DoubanResponse } from '@/lib/integrations/douban'
 
 interface DoubanProfileProps {
   id?: string

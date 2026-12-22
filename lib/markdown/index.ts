@@ -10,6 +10,7 @@ import remarkSpoiler from './remark-spoiler.ts'
 import rehypeZoomImage from './rehype-zoom-image.ts'
 import remarkEmojiPack from './remark-emoji-pack.ts'
 import rehypeStringify from 'rehype-stringify'
+import { createHighlighter, createJavaScriptRegexEngine } from 'shiki'
 import rehypePrettyCode from 'rehype-pretty-code'
 import { stripMarkdown } from './reading-time.ts'
 import rehypeImageCaption from './rehype-image-caption.ts'
@@ -82,6 +83,8 @@ const processor = unified()
       light: 'one-light',
       dark: 'one-dark-pro',
     },
+    getHighlighter: (options) =>
+      createHighlighter({ ...options, engine: createJavaScriptRegexEngine() }),
   })
   .use(rehypeSlug)
   .use(rehypeAutolinkHeadings, {

@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/config'
 import { RefreshButton } from '@/components/refresh-button'
 import { ReadingComments } from './_components/comments'
 import { generateCanonicalUrl, generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo'
-import { getReadingByDate, getLunarInfo } from '@/lib/reading'
+import { getReadingByDate, getLunarInfo } from '@/lib/integrations/reading'
 
 import type { Metadata } from 'next'
 
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: `${siteConfig.url}/opengraph-image`,
+        url: `${siteConfig.url}/og/home.png`,
         width: 1200,
         height: 630,
         alt: pages.reading.title,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${pages.reading.title} | ${siteConfig.name}`,
     description: pages.reading.description,
-    images: [`${siteConfig.url}/opengraph-image`],
+    images: [`${siteConfig.url}/og/home.png`],
   },
 }
 

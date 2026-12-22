@@ -8,7 +8,7 @@
 import { submitReply } from '@/actions/messages'
 import { BaseMessageForm } from './base-message-form'
 
-import type { MessageAuthor } from '@/lib/messages'
+import type { MessageAuthor } from '@/lib/integrations/messages'
 
 interface MessageReplyFormProps {
   messageId: string

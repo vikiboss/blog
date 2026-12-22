@@ -3,13 +3,14 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { siteConfig } from '../lib/config.ts'
-import { getAllPosts } from '../lib/posts.ts'
+import { selectPosts } from '../lib/posts/shared.ts'
+import { readPostsFromDisk } from '../lib/posts/node.ts'
 import { pages, about } from '../lib/data.ts'
 
 const publicDirectory = path.join(process.cwd(), 'public')
 
 async function generateLLMsTxt() {
-  const posts = await getAllPosts()
+  const posts = selectPosts(await readPostsFromDisk(), {}, false)
 
   const originalPosts = posts
     .filter((e) => e.original)

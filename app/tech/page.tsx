@@ -3,7 +3,7 @@ import { pages } from '@/lib/data'
 import { siteConfig } from '@/lib/config'
 import { PostListItem } from '@/components/post-list-item'
 import { getAllPosts, type PostMetadata } from '@/lib/posts'
-import { YEAR_DESC_MAP } from '@/lib/year-desc'
+import { YEAR_DESC_MAP } from '@/lib/utils/year-desc'
 import { generateCanonicalUrl, generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo'
 
 import type { Metadata } from 'next'
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: siteConfig.name,
       images: [
         {
-          url: `${siteConfig.url}/opengraph-image`,
+          url: `${siteConfig.url}/og/home.png`,
           width: 1200,
           height: 630,
           alt: pages.tech.title,
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title: `${pages.tech.title} | ${siteConfig.name}`,
       description: pages.tech.description,
-      images: [`${siteConfig.url}/opengraph-image`],
+      images: [`${siteConfig.url}/og/home.png`],
     },
   }
 }

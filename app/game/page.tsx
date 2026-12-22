@@ -5,11 +5,11 @@ import { CS2Inventory } from './_components/cs2-inventory'
 import { HokSkins } from './_components/hok-skins'
 import { siteConfig } from '@/lib/config'
 import { pages } from '@/lib/data'
-import { getHokSkins } from '@/lib/hok'
+import { getHokSkins } from '@/lib/integrations/hok'
 import { RefreshButton } from '@/components/refresh-button'
 import { generateCanonicalUrl, generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo'
 import { StaticTableOfContents } from '@/components/table-of-contents'
-import { getSteamProfile, getLibraryGames, getRecentlyPlayed, getCS2Inventory } from '@/lib/steam'
+import { getSteamProfile, getLibraryGames, getRecentlyPlayed, getCS2Inventory } from '@/lib/integrations/steam'
 
 import type { Metadata } from 'next'
 
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: `${siteConfig.url}/opengraph-image`,
+        url: `${siteConfig.url}/og/home.png`,
         width: 1200,
         height: 630,
         alt: pages.game.title,
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${pages.game.title} | ${siteConfig.name}`,
     description: pages.game.description,
-    images: [`${siteConfig.url}/opengraph-image`],
+    images: [`${siteConfig.url}/og/home.png`],
   },
 }
 

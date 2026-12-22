@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { ChevronUpIcon } from '@/icons/chevron-up'
 import { ChevronDownIcon } from '@/icons/chevron-down'
 
-import type { ReadingComment } from '@/lib/reading'
+import type { ReadingComment } from '@/lib/integrations/reading'
 
 interface ReadingCommentsProps {
   comments: ReadingComment[]

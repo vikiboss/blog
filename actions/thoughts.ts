@@ -2,7 +2,6 @@
 
 import { thoughts, mioSays, type Thought, type MioSay } from '@/lib/data'
 import { parseMarkdown } from '@/lib/markdown'
-import { getInteractionCounts } from '@/lib/interactions'
 
 export type PostType = 'thoughts' | 'mio-says'
 
@@ -12,7 +11,6 @@ export interface PagedThoughtItem {
   content?: string
   html?: string
   images?: string[]
-  initialCount?: number
 }
 
 export interface PagedResult {
@@ -38,9 +36,6 @@ export async function getThoughtsPage(
   const end = start + PAGE_SIZE
   const slice = sorted.slice(start, end)
 
-  const ids = slice.map((item) => item.id)
-  const counts = await getInteractionCounts(type, ids)
-
   const items: PagedThoughtItem[] = await Promise.all(
     slice.map(async (item) => ({
       id: item.id,
@@ -48,7 +43,6 @@ export async function getThoughtsPage(
       content: item.content,
       html: item.content ? await parseMarkdown(item.content) : undefined,
       images: item.images,
-      initialCount: counts[item.id],
     })),
   )
 

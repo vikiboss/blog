@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from 'cn'
 import { LazyImage } from './lazy-image'
 import { RelativeTime } from './relative-time'
-import { InteractionButton } from './interaction-button'
 import { StaticTableOfContents, type StaticTocItem } from './table-of-contents'
 import { pages } from '@/lib/data'
 import { cleanMarkdownContent } from '@/lib/markdown'
@@ -59,17 +58,6 @@ function ThoughtCardClient({
         </a>
         <span className="text-text-secondary">·</span>
         <RelativeTime date={thought.date} className="text-text-secondary" />
-        {typeof thought.initialCount === 'number' && (
-          <>
-            <span className="text-text-secondary">·</span>
-            <InteractionButton
-              id={thought.id}
-              type={mioTheme ? 'mio-says' : 'thoughts'}
-              initialCount={thought.initialCount}
-              revalidatePagePath={slug}
-            />
-          </>
-        )}
       </div>
 
       {thought.html && (

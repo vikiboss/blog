@@ -1,7 +1,7 @@
 import { siteConfig } from '@/lib/config'
 import { CS2InventoryClient } from './cs2-inventory-client'
 
-import type { CS2InventoryItem } from '@/lib/steam'
+import type { CS2InventoryItem } from '@/lib/integrations/steam'
 
 interface CS2InventoryProps {
   id?: string

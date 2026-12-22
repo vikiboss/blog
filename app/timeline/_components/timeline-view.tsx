@@ -1,5 +1,5 @@
 import { dayjs, TZ_SHANGHAI } from '@/lib/dayjs'
-import { YEAR_DESC_MAP } from '@/lib/year-desc'
+import { YEAR_DESC_MAP } from '@/lib/utils/year-desc'
 import { MarkdownLite } from '@/components/markdown-lite'
 
 import type { TimelineItem } from '@/lib/data'

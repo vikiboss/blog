@@ -1,6 +1,6 @@
 import { HokSkinsClient } from './hok-skins-client'
 
-import type { HokResponse } from '@/lib/hok'
+import type { HokResponse } from '@/lib/integrations/hok'
 
 interface HokSkinsProps {
   id?: string

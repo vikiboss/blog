@@ -7,7 +7,7 @@ import { parseMessage } from '@/lib/markdown'
 import { MessageAuthor } from './message-author'
 import { CollapsibleContent } from './collapsible-content'
 
-import type { Message } from '@/lib/messages'
+import type { Message } from '@/lib/integrations/messages'
 import type { ReactNode } from 'react'
 
 interface MessageCardProps {

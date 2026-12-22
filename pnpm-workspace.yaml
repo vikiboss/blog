@@ -5,6 +5,7 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   webgpu: true
+  workerd: true
 
 minimumReleaseAgeExclude:
   - '@vitest/mocker@5.0.5'

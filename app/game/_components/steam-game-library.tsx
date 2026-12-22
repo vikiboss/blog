@@ -1,6 +1,6 @@
 import { siteConfig } from '@/lib/config'
 import { SteamGameListClient } from './steam-game-list-client'
-import type { LibraryGame, RecentGame } from '@/lib/steam'
+import type { LibraryGame, RecentGame } from '@/lib/integrations/steam'
 
 interface SteamGameLibraryProps {
   id?: string

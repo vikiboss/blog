@@ -5,11 +5,24 @@
 
 'use server'
 
-import { kv } from '@vercel/kv'
+import { env } from 'cloudflare:workers'
 import crypto from 'node:crypto'
 import { headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
-import { createMessage, createReply, isSuspiciousUA } from '@/lib/messages'
+import { createMessage, createReply, isSuspiciousUA } from '@/lib/integrations/messages'
+
+const RATE_LIMIT_MAX = 6
+const RATE_LIMIT_TTL_SECONDS = 60 * 10
+
+async function isRateLimited(key: string): Promise<boolean> {
+  const count = Number((await env.RATE_LIMIT.get(key)) ?? 0)
+  return count >= RATE_LIMIT_MAX
+}
+
+async function recordRateLimitHit(key: string): Promise<void> {
+  const count = Number((await env.RATE_LIMIT.get(key)) ?? 0)
+  await env.RATE_LIMIT.put(key, String(count + 1), { expirationTtl: RATE_LIMIT_TTL_SECONDS })
+}
 
 /**
  * 获取客户端真实 IP
@@ -51,9 +64,7 @@ export async function submitMessage(formData: FormData) {
     const hashedIP = hashIP(ip)
     const rateLimitKey = `messages:ratelimit:${hashedIP}`
 
-    const count = (await kv.get<number>(rateLimitKey)) ?? 0
-
-    if (count >= 6) {
+    if (await isRateLimited(rateLimitKey)) {
       return {
         success: false,
         error: '提交过于频繁',
@@ -126,8 +137,7 @@ export async function submitMessage(formData: FormData) {
     )
 
     // 7. 增加 Rate Limiting 计数
-    await kv.incr(rateLimitKey)
-    await kv.expire(rateLimitKey, 60 * 10) // 10 分钟后过期
+    await recordRateLimitHit(rateLimitKey)
 
     // 8. 使缓存失效
     revalidatePath('/messages')
@@ -173,9 +183,7 @@ export async function submitReply(formData: FormData) {
     const hashedIP = hashIP(ip)
     const rateLimitKey = `messages:ratelimit:${hashedIP}`
 
-    const count = (await kv.get<number>(rateLimitKey)) ?? 0
-
-    if (count >= 6) {
+    if (await isRateLimited(rateLimitKey)) {
       return {
         success: false,
         error: '提交过于频繁',
@@ -258,8 +266,7 @@ export async function submitReply(formData: FormData) {
     )
 
     // 7. 增加 Rate Limiting 计数
-    await kv.incr(rateLimitKey)
-    await kv.expire(rateLimitKey, 60 * 10) // 10 分钟后过期
+    await recordRateLimitHit(rateLimitKey)
 
     // 8. 使缓存失效
     revalidatePath('/messages')

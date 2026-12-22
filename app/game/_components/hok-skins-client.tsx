@@ -7,7 +7,7 @@ import { useAutoSize } from '@/hooks/use-auto-size'
 import { ChevronDownIcon } from '@/icons/chevron-down'
 import { useState, useMemo } from 'react'
 
-import type { HokResponse } from '@/lib/hok'
+import type { HokResponse } from '@/lib/integrations/hok'
 
 interface HokSkinsClientProps {
   id?: string

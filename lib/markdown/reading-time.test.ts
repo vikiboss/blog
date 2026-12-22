@@ -443,7 +443,9 @@ describe('calculateReadingTime', () => {
       const withCode = `这是正文。\n\n\`\`\`js\nconst a = 1\n\`\`\`\n\n这是更多正文。`
       const withoutCode = `这是正文。\n\n这是更多正文。`
       // 有代码内容的版本阅读时间 >= 无代码版本
-      expect(calculateReadingTime(withCode)).toBeGreaterThanOrEqual(calculateReadingTime(withoutCode))
+      expect(calculateReadingTime(withCode)).toBeGreaterThanOrEqual(
+        calculateReadingTime(withoutCode),
+      )
     })
 
     it('忽略 frontmatter', () => {

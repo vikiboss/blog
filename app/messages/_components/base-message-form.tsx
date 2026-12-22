@@ -16,10 +16,10 @@ import { FriendIcon } from '@/icons/friend'
 import { EmojiPicker } from './emoji-picker'
 import { useFormStatus } from 'react-dom'
 import { useState, useRef } from 'react'
-import { generateAvatarUrl } from '@/lib/gravatar'
-import { loadMessageAuthor, saveMessageAuthor } from '@/lib/storage'
+import { generateAvatarUrl } from '@/lib/integrations/gravatar'
+import { loadMessageAuthor, saveMessageAuthor } from '@/lib/utils/storage'
 
-import type { MessageAuthor } from '@/lib/messages'
+import type { MessageAuthor } from '@/lib/integrations/messages'
 
 interface MessageFormData {
   name: string

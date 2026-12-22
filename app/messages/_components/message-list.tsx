@@ -5,7 +5,7 @@
 
 import { MessageCard } from './message-card'
 import { Pagination } from '@/components/pagination'
-import { getMessages } from '@/lib/messages'
+import { getMessages } from '@/lib/integrations/messages'
 import { parseMessage } from '@/lib/markdown'
 import { MessageActions } from './message-actions'
 

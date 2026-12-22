@@ -6,11 +6,8 @@ import { Footer } from '@/components/footer'
 import { siteConfig } from '@/lib/config'
 import { ThemeProvider } from '@/components/theme-provider'
 import { ToastProvider } from '@/components/toast-provider'
-import { GoogleAnalytics } from '@next/third-parties/google'
-import { CloudflareAnalytics } from './_components/cloudflare-analytics'
+import { CloudflareAnalytics, GoogleAnalytics } from './_components/analytics'
 import { generateCanonicalUrl } from '@/lib/seo'
-import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
-import { SpeedInsights as VercelSpeedInsights } from '@vercel/speed-insights/next'
 
 import type { Metadata, Viewport } from 'next'
 
@@ -57,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: siteConfig.name,
       images: [
         {
-          url: '/opengraph-image',
+          url: '/og/home.png',
           width: 1200,
           height: 630,
           alt: siteConfig.name,
@@ -68,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title: siteConfig.name,
       description: siteConfig.description,
-      images: ['/opengraph-image'],
+      images: ['/og/home.png'],
     },
   }
 }
@@ -135,9 +132,6 @@ export default function RootLayout({
         )}
 
         {siteConfig.analytics.google && <GoogleAnalytics gaId={siteConfig.analytics.google} />}
-
-        <VercelAnalytics />
-        <VercelSpeedInsights />
       </body>
     </html>
   )

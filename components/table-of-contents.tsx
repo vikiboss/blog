@@ -3,7 +3,7 @@
 import { cn } from 'cn'
 import { MenuIcon } from '../icons/menu'
 import { CloseIcon } from '../icons/close'
-import { extractHeadings } from '@/lib/toc'
+import { extractHeadings } from '@/lib/markdown/toc'
 import { useEffect, useState } from 'react'
 
 /**
