@@ -23,6 +23,7 @@ import { BackToTop } from '@/components/back-to-top'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-static'
+export const dynamicParams = false
 export const revalidate = 31536000 // 缓存 1 年
 
 export async function generateStaticParams() {
