@@ -7,7 +7,7 @@ import { PlatformIcon } from './platform-icon'
 import { ChevronDownIcon } from '@/icons/chevron-down'
 import { useState, useMemo } from 'react'
 
-import type { LibraryGame, RecentGame } from '@/lib/steam'
+import type { LibraryGame, RecentGame } from '@/lib/integrations/steam'
 
 interface SteamGameListClientProps {
   id?: string

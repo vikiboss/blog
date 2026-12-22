@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { siteConfig } from '@/lib/config'
 import { ClientCounterUp } from '@/components/client-counter-up'
 
-import type { SteamProfile as SteamProfileType } from '@/lib/steam'
+import type { SteamProfile as SteamProfileType } from '@/lib/integrations/steam'
 
 interface SteamProfileProps {
   id?: string

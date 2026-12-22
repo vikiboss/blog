@@ -69,7 +69,6 @@ export function extractKeywords(query: string): string[] {
   return Array.from(new Set(keywords))
 }
 
-
 /**
  * 从文本中提取包含关键词的片段
  * @param text 完整文本

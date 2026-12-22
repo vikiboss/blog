@@ -3,7 +3,7 @@
 import { cn } from 'cn'
 import { formatDate, fromNow } from '@/lib/dayjs'
 import { useEffect, useRef } from 'react'
-import { highlightKeywords, extractKeywords, extractMatchingSnippet } from '@/lib/search-utils'
+import { highlightKeywords, extractKeywords, extractMatchingSnippet } from '@/lib/utils/search-utils'
 
 import type { SearchIndexItem } from '@/actions/search'
 

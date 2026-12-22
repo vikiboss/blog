@@ -3,11 +3,11 @@
 import { useAutoSize } from '@/hooks/use-auto-size'
 import { ChevronDownIcon } from '@/icons/chevron-down'
 import { formatDate } from '@/lib/dayjs'
-import { proxyDoubanImg } from '@/lib/img-proxy'
+import { proxyDoubanImg } from '@/lib/integrations/img-proxy'
 import Image from 'next/image'
 import { useState } from 'react'
 
-import type { DoubanItem, DoubanResponse } from '@/lib/douban'
+import type { DoubanItem, DoubanResponse } from '@/lib/integrations/douban'
 
 interface MoviesProps {
   id?: string

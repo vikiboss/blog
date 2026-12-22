@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { Tooltip } from '@/components/tooltip'
 import { RSSIcon } from '@/icons/rss'
 import { BackToTop } from '@/components/back-to-top'
-import { countWords } from '@/lib/word-count'
+import { countWords } from '@/lib/markdown/word-count'
 import { siteConfig } from '@/lib/config'
 import { pages, mioSays } from '@/lib/data'
 import { getThoughtsPage } from '@/actions/thoughts'
@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: siteConfig.name,
       images: [
         {
-          url: `${siteConfig.url}/opengraph-image`,
+          url: `${siteConfig.url}/og/home.png`,
           width: 1200,
           height: 630,
           alt: pages.mioSays.title,
@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title: `${pages.mioSays.title} | ${siteConfig.name}`,
       description: pages.mioSays.description,
-      images: [`${siteConfig.url}/opengraph-image`],
+      images: [`${siteConfig.url}/og/home.png`],
     },
   }
 }

@@ -10,7 +10,6 @@ import {
 } from '@/lib/seo'
 import { PostDate } from '@/components/post-date'
 import { PostInfo } from './_components/post-info'
-import { PostLike } from './_components/post-like'
 import { DraftBadge } from '@/components/draft-badge'
 import { OldPostTip } from './_components/old-post-tip'
 import { ReadingTime } from '@/components/reading-time'
@@ -19,7 +18,6 @@ import { ArticleContent } from './_components/article-content'
 import { TableOfContents } from '@/components/table-of-contents'
 import { RecommendedPosts } from './_components/recommended-posts'
 import { ParallaxCover } from '@/components/parallax-cover'
-import { getInteractionCounts } from '@/lib/interactions'
 import { BackToTop } from '@/components/back-to-top'
 
 import type { Metadata } from 'next'
@@ -70,9 +68,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   // 获取推荐文章：最新 3 篇 + 伪随机 2 篇
   const recommendedPosts = await getRecommendedPosts(slug, 5)
-
-  // 服务端直接获取互动计数
-  const counts = await getInteractionCounts('posts', [slug])
 
   // 生成结构化数据
   const blogPostingSchema = generateBlogPostingSchema(post)
@@ -180,13 +175,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </span>
           </p>
         </div>
-
-        {/* Post Like（互动功能关闭时不渲染） */}
-        {typeof counts[slug] === 'number' && (
-          <div className="mt-8">
-            <PostLike slug={slug} initialCount={counts[slug]} />
-          </div>
-        )}
 
         <div className="border-border mt-8 flex justify-center border-t pt-8">
           <div className="flex flex-1 truncate px-2 sm:justify-center">

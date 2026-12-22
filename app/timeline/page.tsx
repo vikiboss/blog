@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: `${siteConfig.url}/opengraph-image`,
+        url: `${siteConfig.url}/og/home.png`,
         width: 1200,
         height: 630,
         alt: pages.timeline.title,
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${pages.timeline.title} | ${siteConfig.name}`,
     description: pages.timeline.description,
-    images: [`${siteConfig.url}/opengraph-image`],
+    images: [`${siteConfig.url}/og/home.png`],
   },
 }
 

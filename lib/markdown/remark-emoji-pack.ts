@@ -1,5 +1,5 @@
 import { visit } from 'unist-util-visit'
-import emojiPacks from '../data/emoji-packs.json' with { type: 'json' }
+import emojiPacks from '../../data/emoji-packs.json' with { type: 'json' }
 import { getEmojiPackSize } from './emoji-packs.ts'
 
 import type { Plugin } from 'unified'

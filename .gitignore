@@ -11,49 +11,38 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
+# build / generated
 /dist
+/build
+/out
+.next/
+.vinext/
+.cloudflare/
+public/og/
+public/search-index.json
+public/llms.txt
+temp
+scripts/demo.*
+scripts/imgs.*
 
 # misc
 .DS_Store
 *.pem
-
-# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# env files
+# env
 .env
 .env*.local
 .env.production
-
-# vercel
-.vercel
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 
-# turbopack
-.turbopack
-
-# generated
-public/search-index.json
-public/llms.txt
-temp
-
-scripts/demo.*
-scripts/imgs.*
-
+# tooling
 .vercel
-.env*.local
-
+.turbopack
 tests/
-
 .claude/plans

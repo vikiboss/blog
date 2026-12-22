@@ -13,7 +13,7 @@ import { VipBadge } from './vip-badge'
 import { formatDate } from '@/lib/dayjs'
 import { siteConfig, websiteUrl } from '@/lib/config'
 
-import type { MessageAuthor as Author } from '@/lib/messages'
+import type { MessageAuthor as Author } from '@/lib/integrations/messages'
 
 interface MessageAuthorProps {
   /** 作者信息 */

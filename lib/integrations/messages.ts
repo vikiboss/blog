@@ -7,7 +7,7 @@ import matter from 'gray-matter'
 import { cache } from 'react'
 import { botOctokit } from './github-app'
 import { getAuthorAvatar, getAuthorName } from './gravatar'
-import { truncateText, cleanMarkdownContent } from './markdown'
+import { truncateText, cleanMarkdownContent } from '../markdown/index.ts'
 
 // 仓库配置
 const OWNER = process.env.MESSAGES_REPO_OWNER || 'vikiboss'

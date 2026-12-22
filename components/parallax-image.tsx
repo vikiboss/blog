@@ -3,7 +3,12 @@
 import mediumZoom from 'medium-zoom'
 import { useEffect } from 'react'
 
-import { canUseParallax, syncParallaxTrigger, useParallaxEnabled } from '@/lib/parallax'
+import {
+  canUseParallax,
+  loadParallaxRuntime,
+  syncParallaxTrigger,
+  useParallaxEnabled,
+} from '@/lib/utils/parallax'
 
 const TAG = 'img-auto-parallax'
 
@@ -22,8 +27,7 @@ export function ArticleParallaxImages() {
 
     if (!parallaxEnabled) return
 
-    // 组件在模块加载时会调用 customElements.define，必须在浏览器里延后导入。
-    import('img-auto-parallax/define').then(() => {
+    loadParallaxRuntime().then(() => {
       if (disposed) return
 
       const root = document.querySelector('main') || document.body

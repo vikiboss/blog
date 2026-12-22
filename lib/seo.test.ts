@@ -327,7 +327,7 @@ describe('SEO Functions', () => {
       const og = generatePostOpenGraph(mockPost)
 
       expect(og.images).toHaveLength(1)
-      expect(og.images[0].url).toBe('https://blog.viki.moe/test-post/opengraph-image')
+      expect(og.images[0].url).toBe('https://blog.viki.moe/og/test-post.png')
       expect(og.images[0].width).toBe(1200)
       expect(og.images[0].height).toBe(630)
     })
@@ -392,7 +392,7 @@ describe('SEO Functions', () => {
       const card = generatePostTwitterCard(mockPost)
 
       expect(card.images).toHaveLength(1)
-      expect(card.images[0]).toBe('https://blog.viki.moe/test-post/opengraph-image')
+      expect(card.images[0]).toBe('https://blog.viki.moe/og/test-post.png')
     })
 
     it('应该处理没有 excerpt 的文章', () => {

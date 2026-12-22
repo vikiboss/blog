@@ -18,6 +18,20 @@ const TOUCH_PARALLAX_QUERY = '(hover: none) and (pointer: coarse)'
 // 窄屏或触屏设备视为移动端，不启用任何视差效果
 const MOBILE_PARALLAX_QUERY = `(max-width: 768px), ${TOUCH_PARALLAX_QUERY}`
 
+// onnxruntime-web 的 WebGPU wasm 超过 Cloudflare Workers 单文件 25 MiB 限制，改从 CDN 加载
+const PARALLAX_ORT_WASM_PATH = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/'
+
+let parallaxRuntimePromise: Promise<typeof import('img-auto-parallax')> | undefined
+
+export function loadParallaxRuntime() {
+  parallaxRuntimePromise ??= import('img-auto-parallax').then(async (runtime) => {
+    runtime.configure({ wasmPaths: PARALLAX_ORT_WASM_PATH })
+    await import('img-auto-parallax/define')
+    return runtime
+  })
+  return parallaxRuntimePromise
+}
+
 export function isParallaxEnabled(): boolean {
   return !window.matchMedia(MOBILE_PARALLAX_QUERY).matches
 }

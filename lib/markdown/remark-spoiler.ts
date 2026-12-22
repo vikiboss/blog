@@ -129,7 +129,7 @@ function isParentWithChildren(node: unknown): node is Parent {
  *
  * @example
  * ```ts
- * import remarkSpoiler from '@/lib/remark-spoiler'
+ * import remarkSpoiler from '@/lib/markdown/remark-spoiler'
  *
  * // Usage with remark
  * remark().use(remarkSpoiler).process('||secret text||')

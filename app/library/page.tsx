@@ -5,12 +5,12 @@ import { Bangumi } from './_components/bangumi'
 import { siteConfig } from '@/lib/config'
 import { RefreshButton } from '@/components/refresh-button'
 import { DoubanProfile } from './_components/douban-profile'
-import { getBangumiList } from '@/lib/bangumi'
+import { getBangumiList } from '@/lib/integrations/bangumi'
 import { dayjs, TZ_SHANGHAI } from '@/lib/dayjs'
 import { StaticTableOfContents } from '@/components/table-of-contents'
-import { getDoubanBooks, getDoubanMovies } from '@/lib/douban'
+import { getDoubanBooks, getDoubanMovies } from '@/lib/integrations/douban'
 import { generateCanonicalUrl, generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo'
-// import { getDoubanBooks, getDoubanMovies, getDoubanProfile } from '@/lib/douban'
+// import { getDoubanBooks, getDoubanMovies, getDoubanProfile } from '@/lib/integrations/douban'
 
 import type { Metadata } from 'next'
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: `${siteConfig.url}/opengraph-image`,
+        url: `${siteConfig.url}/og/home.png`,
         width: 1200,
         height: 630,
         alt: pages.library.title,
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${pages.library.title} | ${siteConfig.name}`,
     description: pages.library.description,
-    images: [`${siteConfig.url}/opengraph-image`],
+    images: [`${siteConfig.url}/og/home.png`],
   },
 }
 

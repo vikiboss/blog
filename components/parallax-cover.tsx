@@ -6,9 +6,10 @@ import { useEffect, useId, useRef, useState } from 'react'
 import {
   canUseParallax,
   isTouchParallaxDevice,
+  loadParallaxRuntime,
   syncParallaxTrigger,
   useParallaxEnabled,
-} from '@/lib/parallax'
+} from '@/lib/utils/parallax'
 
 import 'react-medium-image-zoom/dist/styles.css'
 
@@ -57,8 +58,9 @@ export function ParallaxCover({ src, alt, className, sizes, priority }: Parallax
       return
     }
 
-    import('img-auto-parallax/define').then(() => {
+    loadParallaxRuntime().then((runtime) => {
       if (disposed || !image.isConnected) return
+      gyroApi = runtime
 
       const element = document.createElement(TAG)
       element.setAttribute('src', src)
@@ -73,12 +75,7 @@ export function ParallaxCover({ src, alt, className, sizes, priority }: Parallax
       if (sizes) element.setAttribute('sizes', sizes)
       if (priority) element.setAttribute('fetchpriority', 'high')
 
-      image.after(element)
-    })
-
-    // iOS Safari 需要在用户手势中申请动作感应权限，封面点击放大时顺便触发。
-    import('img-auto-parallax').then((module) => {
-      if (!disposed) gyroApi = module
+      image.parentNode?.insertBefore(element, image.nextSibling)
     })
 
     const onHostClick = () => {

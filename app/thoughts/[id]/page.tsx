@@ -5,11 +5,9 @@ import { notFound } from 'next/navigation'
 import { PostDate } from '@/components/post-date'
 import { ZoomImage } from '@/components/zoom-image'
 import { siteConfig } from '@/lib/config'
-import { countWords } from '@/lib/word-count'
+import { countWords } from '@/lib/markdown/word-count'
 import { MarkdownLite } from '@/components/markdown-lite'
-import { InteractionButton } from '@/components/interaction-button'
 import { cleanMarkdownContent } from '@/lib/markdown'
-import { getInteractionCounts } from '@/lib/interactions'
 import { generateCanonicalUrl, generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo'
 
 import type { Metadata } from 'next'
@@ -52,7 +50,7 @@ export async function generateMetadata({
       siteName: siteConfig.name,
       images: [
         {
-          url: `${siteConfig.url}/opengraph-image`,
+          url: `${siteConfig.url}/og/home.png`,
           width: 1200,
           height: 630,
           alt: `${pages.thoughts.title} #${id}`,
@@ -63,7 +61,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: `${pages.thoughts.title} #${id} | ${siteConfig.name}`,
       description: cleanMarkdownContent(thought.content).slice(0, 160), // 从内容中提取描述，限制在 160 字符
-      images: [`${siteConfig.url}/opengraph-image`],
+      images: [`${siteConfig.url}/og/home.png`],
     },
   }
 }
@@ -78,7 +76,6 @@ export default async function ThoughtPage({ params }: { params: Promise<{ id: st
   }
 
   const totalWords = countWords(thought?.content || '')
-  const counts = await getInteractionCounts('thoughts', [id])
 
   return (
     <>
@@ -168,18 +165,6 @@ export default async function ThoughtPage({ params }: { params: Promise<{ id: st
           </article>
         </section>
 
-        {typeof counts[thought.id] === 'number' && (
-          <section className="flex items-center justify-center">
-            <InteractionButton
-              id={thought.id}
-              type="thoughts"
-              initialCount={counts[thought.id]}
-              revalidatePagePath={['/thoughts', `/thoughts/${id}`]}
-              className="text-lg sm:text-xl"
-              iconClassName="text-2xl sm:text-3xl"
-            />
-          </section>
-        )}
       </div>
     </>
   )

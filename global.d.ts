@@ -1,4 +1,10 @@
-/// <reference types="next" />
+/// <reference types="vinext/types" />
+
+declare module 'virtual:posts' {
+  import type { Post } from './lib/posts/shared'
+
+  export const posts: Post[]
+}
 
 // CSS 模块类型声明
 declare module '*.css' {

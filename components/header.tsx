@@ -12,7 +12,7 @@ import { ThemeToggle } from './theme-toggle'
 import { TravellingsIcon } from './travellings-icon'
 import { SearchTrigger } from './search/search-trigger'
 import { toast } from 'sonner'
-import { printEasterEgg } from '@/lib/easter-egg'
+import { printEasterEgg } from '@/lib/utils/easter-egg'
 import { TriangleDownIcon } from '@/icons/triangle-down'
 
 const SECRET_PAGES = [pages.library, pages.game, pages.timeline] as const

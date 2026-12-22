@@ -5,7 +5,7 @@ import { useState, useMemo } from 'react'
 import { useAutoSize } from '@/hooks/use-auto-size'
 import { ChevronDownIcon } from '@/icons/chevron-down'
 
-import type { CS2InventoryItem } from '@/lib/steam'
+import type { CS2InventoryItem } from '@/lib/integrations/steam'
 
 interface CS2InventoryClientProps {
   id?: string

@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useAutoSize } from '@/hooks/use-auto-size'
 import { ChevronDownIcon } from '@/icons/chevron-down'
 
-import type { BangumiItem } from '@/lib/bangumi'
+import type { BangumiItem } from '@/lib/integrations/bangumi'
 
 interface BangumiListProps {
   id?: string

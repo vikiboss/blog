@@ -1,7 +1,7 @@
 import { dayjs } from '@/lib/dayjs'
 import { Octokit } from '@octokit/rest'
 import { NextRequest, NextResponse } from 'next/server'
-import { formatText } from '@/lib/text-formatter'
+import { formatText } from '@/lib/markdown/text-formatter'
 import { siteConfig } from '@/lib/config'
 import { revalidatePath } from 'next/cache'
 
