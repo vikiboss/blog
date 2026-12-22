@@ -13,8 +13,6 @@ interface DoubanProfileProps {
   movies: DoubanResponse
 }
 
-const now = Date.now()
-
 /**
  * 豆瓣个人资料组件（纯服务端组件）
  * 参考 Steam Profile 的设计风格
@@ -43,7 +41,7 @@ export function DoubanProfile({ id, profile, books, movies }: DoubanProfileProps
   profile.movies.doings ||= movies.doings.length
 
   // 计算账户年龄
-  const accountAgeYears = Math.round((now - profile.join_date_at) / (365.25 * 24 * 60 * 60 * 1000))
+  const accountAgeYears = Math.round((Date.now() - profile.join_date_at) / (365.25 * 24 * 60 * 60 * 1000))
 
   return (
     <section className="space-y-4">
