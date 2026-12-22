@@ -1,5 +1,5 @@
 import { friends, pages } from '@/lib/data'
-import { createHighlighter } from 'shiki/bundle-web.mjs'
+import { createHighlighter, createJavaScriptRegexEngine } from 'shiki'
 import { siteConfig } from '@/lib/config'
 import { RandomFriends } from './_components/random-friends'
 import { FriendJsonBlock } from './_components/friend-json-block'
@@ -41,11 +41,6 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-const shiki = await createHighlighter({
-  themes: ['one-dark-pro', 'one-light'],
-  langs: ['json'],
-})
-
 const json = JSON.stringify(
   {
     name: siteConfig.name,
@@ -59,6 +54,12 @@ const json = JSON.stringify(
 )
 
 export default async function FriendsPage() {
+  const shiki = await createHighlighter({
+    themes: ['one-dark-pro', 'one-light'],
+    langs: ['json'],
+    engine: createJavaScriptRegexEngine(),
+  })
+
   const html = shiki.codeToHtml(json, {
     lang: 'json',
     theme: 'one-dark-pro',
