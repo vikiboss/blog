@@ -27,7 +27,8 @@ export const dynamicParams = false
 export const revalidate = 31536000 // 缓存 1 年
 
 export async function generateStaticParams() {
-  const posts = await getAllPosts()
+  // 草稿也生成静态页，保证可通过 URL 直接访问（列表、RSS 等仍由 getAllPosts 默认过滤）
+  const posts = await getAllPosts({ includeDrafts: true })
   return posts.map((post) => ({ slug: post.slug }))
 }
 

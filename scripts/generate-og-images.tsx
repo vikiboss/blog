@@ -213,19 +213,22 @@ async function main() {
 
   await mkdir(outputDirectory, { recursive: true })
 
-  const posts = selectPosts(await readPostsFromDisk(), {}, false)
+  const allPosts = await readPostsFromDisk()
+  const posts = selectPosts(allPosts, {}, false)
+  // 草稿页面也可通过 URL 访问，同样生成其 OG 图片；首页统计仍只计已发布文章
+  const postsForOg = selectPosts(allPosts, { includeDrafts: true }, false)
 
   await writeFile(
     path.join(outputDirectory, 'home.png'),
     await generateHomeImage(posts, fontOptions),
   )
 
-  await mapWithConcurrency(posts, CONCURRENCY, async (post) => {
+  await mapWithConcurrency(postsForOg, CONCURRENCY, async (post) => {
     const png = await generatePostImage(post, iconData, fontOptions)
     await writeFile(path.join(outputDirectory, `${post.slug}.png`), png)
   })
 
-  console.log(`OG images generated: 1 home + ${posts.length} posts -> public/og/`)
+  console.log(`OG images generated: 1 home + ${postsForOg.length} posts -> public/og/`)
 }
 
 main().catch((error) => {
