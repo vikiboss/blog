@@ -3,7 +3,7 @@
 import mediumZoom from 'medium-zoom'
 import { useEffect } from 'react'
 
-import { canUseParallax, syncParallaxTrigger } from '@/lib/parallax'
+import { canUseParallax, syncParallaxTrigger, useParallaxEnabled } from '@/lib/parallax'
 
 const TAG = 'img-auto-parallax'
 
@@ -14,9 +14,13 @@ const TAG = 'img-auto-parallax'
  * 不影响 emoji、头像、缩略图以及被链接包裹的图片。
  */
 export function ArticleParallaxImages() {
+  const parallaxEnabled = useParallaxEnabled()
+
   useEffect(() => {
     const cleanupFns: Array<() => void> = []
     let disposed = false
+
+    if (!parallaxEnabled) return
 
     // 组件在模块加载时会调用 customElements.define，必须在浏览器里延后导入。
     import('img-auto-parallax/define').then(() => {
@@ -46,7 +50,7 @@ export function ArticleParallaxImages() {
       disposed = true
       cleanupFns.forEach((fn) => fn())
     }
-  }, [])
+  }, [parallaxEnabled])
 
   return null
 }

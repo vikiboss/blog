@@ -1,15 +1,30 @@
+'use client'
+
+import { useSyncExternalStore } from 'react'
+
 /**
  * 判断图片是否可以做景深视差。
  *
  * img-auto-parallax 需要读取图片像素来估算深度，跨域图片若没有 CORS 响应头会解码失败、
  * 降级成普通图片并打印警告。只允许同源和自己的图床。
+ *
+ * 移动端（窄屏或触屏设备）一律不启用视差，避免深度估计带来的耗电与交互问题。
  */
 
 const ALLOWED_PARALLAX_HOSTS = new Set(['image.viki.moe'])
 
 const TOUCH_PARALLAX_QUERY = '(hover: none) and (pointer: coarse)'
 
+// 窄屏或触屏设备视为移动端，不启用任何视差效果
+const MOBILE_PARALLAX_QUERY = `(max-width: 768px), ${TOUCH_PARALLAX_QUERY}`
+
+export function isParallaxEnabled(): boolean {
+  return !window.matchMedia(MOBILE_PARALLAX_QUERY).matches
+}
+
 export function canUseParallax(src: string): boolean {
+  if (!isParallaxEnabled()) return false
+
   try {
     const url = new URL(src, window.location.href)
     return (
@@ -23,6 +38,24 @@ export function canUseParallax(src: string): boolean {
 
 export function isTouchParallaxDevice(): boolean {
   return window.matchMedia(TOUCH_PARALLAX_QUERY).matches
+}
+
+/**
+ * 监听视口变化，供组件在桌面/移动端切换时创建或销毁视差元素。
+ * SSR 快照为 false，保证服务端渲染与首次 hydration 一致。
+ */
+function subscribeToViewport(callback: () => void): () => void {
+  const query = window.matchMedia(MOBILE_PARALLAX_QUERY)
+  query.addEventListener('change', callback)
+  return () => query.removeEventListener('change', callback)
+}
+
+function getServerParallaxEnabled(): boolean {
+  return false
+}
+
+export function useParallaxEnabled(): boolean {
+  return useSyncExternalStore(subscribeToViewport, isParallaxEnabled, getServerParallaxEnabled)
 }
 
 /**

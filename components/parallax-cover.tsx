@@ -3,7 +3,12 @@
 import Zoom from 'react-medium-image-zoom'
 import { useEffect, useId, useRef, useState } from 'react'
 
-import { canUseParallax, isTouchParallaxDevice, syncParallaxTrigger } from '@/lib/parallax'
+import {
+  canUseParallax,
+  isTouchParallaxDevice,
+  syncParallaxTrigger,
+  useParallaxEnabled,
+} from '@/lib/parallax'
 
 import 'react-medium-image-zoom/dist/styles.css'
 
@@ -24,6 +29,7 @@ interface ParallaxCoverProps {
  */
 export function ParallaxCover({ src, alt, className, sizes, priority }: ParallaxCoverProps) {
   const [zoomMargin, setZoomMargin] = useState(20)
+  const parallaxEnabled = useParallaxEnabled()
   const coverId = useId()
   const hostRef = useRef<HTMLSpanElement>(null)
 
@@ -46,7 +52,10 @@ export function ParallaxCover({ src, alt, className, sizes, priority }: Parallax
     const image = host.querySelector('img')
     if (!image) return
 
-    if (!canUseParallax(image.currentSrc || image.src)) return
+    if (!parallaxEnabled || !canUseParallax(image.currentSrc || image.src)) {
+      host.querySelector(TAG)?.remove()
+      return
+    }
 
     import('img-auto-parallax/define').then(() => {
       if (disposed || !image.isConnected) return
@@ -85,7 +94,7 @@ export function ParallaxCover({ src, alt, className, sizes, priority }: Parallax
       host.removeEventListener('click', onHostClick)
       host.querySelector(TAG)?.remove()
     }
-  }, [src, alt, sizes, priority, coverId])
+  }, [src, alt, sizes, priority, coverId, parallaxEnabled])
 
   return (
     <Zoom zoomMargin={zoomMargin} wrapElement="span">
