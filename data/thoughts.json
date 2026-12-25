@@ -1,5 +1,10 @@
 [
   {
+    "id": "272",
+    "date": "2026-12-25T11:23:37+08:00",
+    "content": "Cloudflare 2026 年度回顾: https://radar.cloudflare.com/zh-cn/year-in-review/2026"
+  },
+  {
     "id": "271",
     "date": "2026-12-22T17:55:59+08:00",
     "content": "因为 60s 静态资源项目占用的资源太多了，Vercel 给我部署暂停了，导致博客等项目直接不可用。气得我直接把博客迁到了 vinext 部署到 cf worker 了，刚好前几天买了 Worker Paid 计划，观察一个月看看，希望别用超。"
